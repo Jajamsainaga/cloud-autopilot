@@ -1,0 +1,39 @@
+replicaCount: 1
+
+image:
+  repository: your-registry/cloud-autopilot/incident-detector
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+env:
+  prometheusBaseUrl: "http://prometheus-server.monitoring.svc.cluster.local"
+  kafkaBootstrapServers: "kafka-0.kafka-headless.kafka:9092,kafka-1.kafka-headless.kafka:9092"
+  kafkaIncidentTopic: "incident.detected.v1"
+  environment: ""
+  clusterName: "cloud-autopilot-eks"
+  pollIntervalSeconds: 30
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+podAnnotations: {}
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
